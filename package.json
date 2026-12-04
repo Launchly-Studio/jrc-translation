@@ -5,7 +5,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "dashboard:gen": "node scripts/gen-dashboard.mjs"
+    "dashboard:gen": "node scripts/gen-dashboard.mjs",
+    "postinstall": "node scripts/patch-keystatic.mjs"
   },
   "dependencies": {
     "@keystatic/core": "^0.6.10",
