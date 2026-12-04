@@ -901,6 +901,7 @@ export default async function Page({ params }: Props) {
                 </div>
               </div>
               <form className="form reveal bg-white rounded-card p-[36px] [box-shadow:var(--shadow-card)] max-640:py-[28px] max-640:px-[22px]" id="quote-form" noValidate>
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <h3 className="text-[24px] mb-[6px] ar:leading-[1.45]">
                   <span>{t("getAFreeQuote2")}</span>
                 </h3>
@@ -964,6 +965,7 @@ export default async function Page({ params }: Props) {
                     <span>{t("sendViaEmail")}</span>
                   </button>
                 </div>
+                <p className="quote-status mt-[16px] text-[16px] font-bold data-[kind=sending]:text-muted data-[kind=sent]:text-[#15803d] data-[kind=failed]:text-[#b91c1c]" role="status" aria-live="polite" hidden />
               </form>
             </div>
             <div className="map reveal mt-[40px] rounded-card overflow-hidden [box-shadow:var(--shadow-card)] h-[360px]">

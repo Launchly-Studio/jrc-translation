@@ -397,7 +397,7 @@
     "openInGoogleMaps": "Open in Google Maps",
     "followUs": "Follow Us",
     "getAFreeQuote": "Get a Free Quote",
-    "yourRequestOpensInWhatsapp": "Your request opens in WhatsApp or email, ready to send — you can attach your documents there.",
+    "yourRequestOpensInWhatsapp": "Send your request by email in one click, or on WhatsApp if you want to attach your documents.",
     "fullName": "Full name",
     "phone": "Phone",
     "service": "Service",
@@ -739,7 +739,7 @@
     "openInGoogleMaps": "Open in Google Maps",
     "followUs": "Follow Us",
     "getAFreeQuote2": "Get a Free Quote",
-    "yourRequestOpensInWhatsapp": "Your request opens in WhatsApp or email, ready to send — you can attach your documents there.",
+    "yourRequestOpensInWhatsapp": "Send your request by email in one click, or on WhatsApp if you want to attach your documents.",
     "fullName": "Full name",
     "phone": "Phone",
     "service": "Service",
@@ -1015,6 +1015,9 @@
     "service": "Service",
     "languages": "Languages",
     "details": "Details",
+    "sending": "Sending your request…",
+    "sent": "Thank you! Your request has been sent. We will contact you shortly.",
+    "failed": "Sorry, your request could not be sent. Please try again, or contact us on WhatsApp or at info@jrc-translation.com.",
     "emailSubject": "Translation quote request"
   }
 }

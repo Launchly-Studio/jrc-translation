@@ -2,13 +2,19 @@
 
 // The only code of the site that runs in the visitor's browser. The pages themselves are written on the
 // server; this adds what needs a browser: the phone menu, the home slideshow, counting numbers, the
-// movement on scroll, the documents filter, the quote form (opens WhatsApp or email) and a post's share and like buttons.
+// movement on scroll, the documents filter, the quote form (sends by email through Web3Forms, or opens WhatsApp) and a post's share and like buttons.
 import { useEffect } from "react";
 
 const WA_NUMBER = "962776053228";
+// Web3Forms sends the quote form to info@jrc-translation.com (recipient set in the Web3Forms dashboard).
+// This key is public by design: it can only deliver form submissions to that inbox.
+const WEB3FORMS_KEY = "12d17db6-88d8-4d87-8a54-281aaebed50d";
 
-// The words of the quote request that opens in WhatsApp or email; they come from the message files (see Enhance.tsx)
-export type QuoteWords = { heading: string; name: string; phone: string; service: string; languages: string; details: string; emailSubject: string };
+// The words of the quote request (WhatsApp message, email and status lines); they come from the message files (see Enhance.tsx)
+export type QuoteWords = {
+  heading: string; name: string; phone: string; service: string; languages: string; details: string; emailSubject: string;
+  sending: string; sent: string; failed: string;
+};
 
 export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
   useEffect(() => {
@@ -197,24 +203,62 @@ export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
       });
     });
 
-    // ---- Quote form: opens WhatsApp or email with the request written out ----
+    // ---- Quote form: sends by email (Web3Forms) or opens WhatsApp with the request written out ----
     const form = document.getElementById("quote-form") as HTMLFormElement | null;
     if (form) {
-      const buildMessage = () => {
+      const fields = () => {
         const d = new FormData(form);
         const select = form.elements.namedItem("service") as HTMLSelectElement;
-        const svc = select.options[select.selectedIndex].text;
-        const lines = [quote.heading, `${quote.name}: ${d.get("name")}`, `${quote.phone}: ${d.get("phone")}`, `${quote.service}: ${svc}`, `${quote.languages}: ${d.get("languages")}`, `${quote.details}: ${d.get("message")}`];
-        return lines.join("\n");
+        return {
+          [quote.name]: String(d.get("name") ?? ""),
+          [quote.phone]: String(d.get("phone") ?? ""),
+          [quote.service]: select.options[select.selectedIndex].text,
+          [quote.languages]: String(d.get("languages") ?? ""),
+          [quote.details]: String(d.get("message") ?? ""),
+        };
       };
+      const buildMessage = () => [quote.heading, ...Object.entries(fields()).map(([k, v]) => `${k}: ${v}`)].join("\n");
       on(form, "submit", (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
         window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
       });
-      on(document.getElementById("send-email"), "click", () => {
-        if (!form.reportValidity()) return;
-        location.href = "mailto:info@jrc-translation.com?subject=" + encodeURIComponent(quote.emailSubject) + "&body=" + encodeURIComponent(buildMessage());
+
+      const emailBtn = document.getElementById("send-email") as HTMLButtonElement | null;
+      const status = form.querySelector<HTMLElement>(".quote-status");
+      const showStatus = (text: string, kind: "sending" | "sent" | "failed") => {
+        if (!status) return;
+        status.textContent = text;
+        status.dataset.kind = kind;
+        status.hidden = false;
+      };
+      on(emailBtn, "click", async () => {
+        if (!form.reportValidity() || !emailBtn) return;
+        const bot = form.elements.namedItem("botcheck") as HTMLInputElement | null;
+        if (bot?.checked) return; // filled in by a spam bot, not a person
+        emailBtn.disabled = true;
+        showStatus(quote.sending, "sending");
+        try {
+          const res = await fetch("https://api.web3forms.com/submit", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_KEY,
+              subject: `${quote.emailSubject} – ${html.lang.toUpperCase()}`,
+              from_name: "JRC Website",
+              ...fields(),
+              Page: location.href.split("#")[0],
+            }),
+          });
+          const json = await res.json().catch(() => ({}));
+          if (!res.ok || !json.success) throw new Error(json.message || res.statusText);
+          form.reset();
+          showStatus(quote.sent, "sent");
+        } catch {
+          showStatus(quote.failed, "failed");
+        } finally {
+          emailBtn.disabled = false;
+        }
       });
     }
 
