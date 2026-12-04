@@ -12,7 +12,7 @@ const WEB3FORMS_KEY = "12d17db6-88d8-4d87-8a54-281aaebed50d";
 
 // The words of the quote request (WhatsApp message, email and status lines); they come from the message files (see Enhance.tsx)
 export type QuoteWords = {
-  heading: string; name: string; phone: string; service: string; languages: string; details: string; emailSubject: string;
+  heading: string; name: string; phone: string; email: string; service: string; languages: string; details: string; emailSubject: string;
   sending: string; sent: string; failed: string;
 };
 
@@ -212,6 +212,7 @@ export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
         return {
           [quote.name]: String(d.get("name") ?? ""),
           [quote.phone]: String(d.get("phone") ?? ""),
+          [quote.email]: String(d.get("email") ?? "").trim() || "—",
           [quote.service]: select.options[select.selectedIndex].text,
           [quote.languages]: String(d.get("languages") ?? ""),
           [quote.details]: String(d.get("message") ?? ""),
@@ -236,6 +237,7 @@ export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
         if (!form.reportValidity() || !emailBtn) return;
         const bot = form.elements.namedItem("botcheck") as HTMLInputElement | null;
         if (bot?.checked) return; // filled in by a spam bot, not a person
+        const replyTo = String(new FormData(form).get("email") ?? "").trim();
         emailBtn.disabled = true;
         showStatus(quote.sending, "sending");
         try {
@@ -247,6 +249,8 @@ export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
               subject: `${quote.emailSubject} – ${html.lang.toUpperCase()}`,
               from_name: "JRC Website",
               ...fields(),
+              // Web3Forms makes "email" the reply-to address, so the team can answer with Reply
+              ...(replyTo ? { email: replyTo } : {}),
               Page: location.href.split("#")[0],
             }),
           });

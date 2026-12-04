@@ -406,7 +406,10 @@
     "sendViaWhatsapp": "Send via WhatsApp",
     "sendViaEmail": "Send via Email",
     "metaTitle": "Contact Us | Certified Translation Office in Amman | JRC",
-    "metaDescription": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017."
+    "metaDescription": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017.",
+    "placeholderEmail": "name@example.com",
+    "optional": "optional",
+    "requiredNote": "Required fields"
   },
   "electronicServices": {
     "electronicServices": "Electronic Services",
@@ -750,7 +753,10 @@
     "sendUsYourDocumentToday": "Send us your document today.",
     "chatOnWhatsapp": "Chat on WhatsApp",
     "metaTitle": "Certified Translation & Interpretation Services in Amman, Jordan | JRC",
-    "metaDescription": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017."
+    "metaDescription": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017.",
+    "placeholderEmail": "name@example.com",
+    "optional": "optional",
+    "requiredNote": "Required fields"
   },
   "privacyPolicy": {
     "privacyPolicy": "Privacy Policy",
@@ -1018,6 +1024,7 @@
     "sending": "Sending your request…",
     "sent": "Thank you! Your request has been sent. We will contact you shortly.",
     "failed": "Sorry, your request could not be sent. Please try again, or contact us on WhatsApp or at info@jrc-translation.com.",
-    "emailSubject": "Translation quote request"
+    "emailSubject": "Translation quote request",
+    "email": "Email"
   }
 }
