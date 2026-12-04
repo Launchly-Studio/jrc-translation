@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 import Image from "next/image";
 import type { Lang } from "@/lib/site";
+import { CONTACT } from "@/lib/contact";
 
 export default async function Footer({ lang }: { lang: Lang }) {
   const t = await getTranslations({ locale: lang, namespace: "Footer" });
@@ -23,25 +24,25 @@ export default async function Footer({ lang }: { lang: Lang }) {
                 <span>{t("aFullyLicensedCertifiedTranslation")}</span>
               </p>
               <div className="socials flex gap-[10px] mt-[20px]">
-                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href="https://www.facebook.com/jrctranslation/" target="_blank" rel="noopener" aria-label="Facebook">
+                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href={CONTACT.facebook} target="_blank" rel="noopener" aria-label="Facebook">
                   <svg className="w-[19px] h-[19px] fill-current">
                     <use href="#s-fb" />
                   </svg>
                 </a>
                 {" "}
-                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href="https://www.instagram.com/jrctranslation/" target="_blank" rel="noopener" aria-label="Instagram">
+                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href={CONTACT.instagram} target="_blank" rel="noopener" aria-label="Instagram">
                   <svg className="w-[19px] h-[19px] fill-current">
                     <use href="#s-ig" />
                   </svg>
                 </a>
                 {" "}
-                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href="https://www.linkedin.com/company/jordan-river-center-for-certified-translation/home/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href={CONTACT.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
                   <svg className="w-[19px] h-[19px] fill-current">
                     <use href="#s-in" />
                   </svg>
                 </a>
                 {" "}
-                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href="https://wa.me/962776053228" target="_blank" rel="noopener" aria-label="WhatsApp">
+                <a className="w-[44px] h-[44px] rounded-[50%] grid place-items-center bg-[color:rgba(255,255,255,.14)] text-white [transition:background_.2s,color_.2s,transform_.2s] hover:bg-white hover:text-brand-red hover:[transform:translateY(-2px)]" href={CONTACT.waHref} target="_blank" rel="noopener" aria-label="WhatsApp">
                   <svg className="w-[19px] h-[19px] fill-current">
                     <use href="#s-wa" />
                   </svg>
@@ -133,13 +134,13 @@ export default async function Footer({ lang }: { lang: Lang }) {
               </h3>
               <ul>
                 <li className="mb-[10px]">
-                  <a className="hover:text-white hover:underline hover:[text-underline-offset:3px]" href="tel:+962776053228" dir="ltr">+962-776053228</a>
+                  <a className="hover:text-white hover:underline hover:[text-underline-offset:3px]" href={CONTACT.telHref} dir="ltr">{CONTACT.phone}</a>
                 </li>
                 <li className="mb-[10px]">
-                  <a className="hover:text-white hover:underline hover:[text-underline-offset:3px]" href="mailto:info@jrc-translation.com">info@jrc-translation.com</a>
+                  <a className="hover:text-white hover:underline hover:[text-underline-offset:3px]" href={CONTACT.mailHref}>{CONTACT.email}</a>
                 </li>
                 <li className="mb-[10px]">
-                  <a className="hover:text-white hover:underline hover:[text-underline-offset:3px]" href="https://maps.app.goo.gl/UBt6GQNepTBSjN7G9" target="_blank" rel="noopener">
+                  <a className="hover:text-white hover:underline hover:[text-underline-offset:3px]" href={CONTACT.mapsLink} target="_blank" rel="noopener">
                     <span>{t("queenRaniaAlAbdullahStreet")}</span>
                   </a>
                 </li>
@@ -166,7 +167,7 @@ export default async function Footer({ lang }: { lang: Lang }) {
           </div>
         </div>
       </footer>
-      <a className="fab fixed bottom-[22px] end-[22px] z-[60] w-[66px] h-[66px] rounded-[50%] bg-[#25d366] text-white grid place-items-center [box-shadow:rgba(37,211,102,.45)_0px_10px_25px] [transition:transform_.2s] hover:[transform:scale(1.08)] before:[content:''] before:absolute before:inset-0 before:rounded-[50%] before:bg-[#25d366] before:z-[-1] before:[animation:pulseRing_2.2s_ease-out_infinite] max-640:w-[56px] max-640:h-[56px] max-640:bottom-[16px] max-640:end-[16px] motion-reduce:before:[animation:none] motion-reduce:before:hidden" href="https://wa.me/962776053228" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <a className="fab fixed bottom-[22px] end-[22px] z-[60] w-[66px] h-[66px] rounded-[50%] bg-[#25d366] text-white grid place-items-center [box-shadow:rgba(37,211,102,.45)_0px_10px_25px] [transition:transform_.2s] hover:[transform:scale(1.08)] before:[content:''] before:absolute before:inset-0 before:rounded-[50%] before:bg-[#25d366] before:z-[-1] before:[animation:pulseRing_2.2s_ease-out_infinite] max-640:w-[56px] max-640:h-[56px] max-640:bottom-[16px] max-640:end-[16px] motion-reduce:before:[animation:none] motion-reduce:before:hidden" href={CONTACT.waHref} target="_blank" rel="noopener" aria-label="WhatsApp">
         <svg className="w-[36px] h-[36px] fill-white max-640:w-[30px] max-640:h-[30px]">
           <use href="#s-wa" />
         </svg>

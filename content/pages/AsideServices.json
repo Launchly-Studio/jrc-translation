@@ -1,0 +1,30 @@
+{
+  "ourServices": {
+    "en": "Our Services",
+    "ar": "خدماتنا"
+  },
+  "translation": {
+    "en": "Translation",
+    "ar": "الترجمة التحريرية"
+  },
+  "interpretation": {
+    "en": "Interpretation",
+    "ar": "الترجمة الفورية"
+  },
+  "militaryDefenseInterpretation": {
+    "en": "Military & Defense Interpretation",
+    "ar": "الترجمة الفورية العسكرية والدفاعية"
+  },
+  "visaImmigrationDocumentsTranslation": {
+    "en": "Visa & Immigration Documents Translation",
+    "ar": "ترجمة وثائق التأشيرات والهجرة"
+  },
+  "aviationSecurityAvsecQhseTraining": {
+    "en": "Aviation Security (AvSec) & QHSE Training Language Services",
+    "ar": "الترجمة الفورية والخدمات اللغوية المتخصصة لدورات أمن الطيران ودورات الجودة والصحة والسلامة والبيئة"
+  },
+  "electronicServices": {
+    "en": "Electronic Services",
+    "ar": "الخدمات الإلكترونية"
+  }
+}

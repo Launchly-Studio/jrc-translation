@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Lang } from "@/lib/site";
 import { pathOf } from "@/lib/site";
+import { CONTACT } from "@/lib/contact";
 
 export default async function Header({ lang, page, name }: { lang: Lang; page: string; name: string }) {
   const t = await getTranslations({ locale: lang, namespace: "Header" });
@@ -12,7 +13,7 @@ export default async function Header({ lang, page, name }: { lang: Lang; page: s
       <div className="topbar bg-[#2a0687] text-[#f6e3e7] text-[14.5px]">
         <div className="container w-auto mx-auto m-0 flex justify-between items-center gap-y-[6px] gap-x-[16px] py-[8px] px-[clamp(16px,1.6vw,28px)] flex-wrap min-641:flex-nowrap max-380:gap-[8px]">
           <div className="topbar-info flex items-center gap-y-[4px] gap-x-[16px] flex-wrap min-641:flex-nowrap">
-            <a className="tb-mail inline-flex items-center gap-[7px] min-641:whitespace-nowrap hover:text-white max-640:hidden min-1270:max-1489:en:hidden min-1080:max-1279:ar:hidden" href="mailto:info@jrc-translation.com"><svg className="icon w-[1.1em] h-[1.1em] flex-[0_0_auto] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] text-gold"><use href="#i-mail" /></svg>info@jrc-translation.com</a>
+            <a className="tb-mail inline-flex items-center gap-[7px] min-641:whitespace-nowrap hover:text-white max-640:hidden min-1270:max-1489:en:hidden min-1080:max-1279:ar:hidden" href={CONTACT.mailHref}><svg className="icon w-[1.1em] h-[1.1em] flex-[0_0_auto] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] text-gold"><use href="#i-mail" /></svg>{CONTACT.email}</a>
             {" "}
             <span className="tb-address inline-flex items-center gap-[7px] min-641:whitespace-nowrap max-1269:en:hidden max-1079:ar:hidden">
               <svg className="icon w-[1.1em] h-[1.1em] flex-[0_0_auto] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round] text-gold">
@@ -29,25 +30,25 @@ export default async function Header({ lang, page, name }: { lang: Lang; page: s
             </span>
           </div>
           <div className="socials flex gap-[10px] max-640:gap-[8px] max-380:gap-[6px]">
-            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#1877f2] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href="https://www.facebook.com/jrctranslation/" target="_blank" rel="noopener" aria-label="Facebook">
+            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#1877f2] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href={CONTACT.facebook} target="_blank" rel="noopener" aria-label="Facebook">
               <svg className="w-[30px] h-[30px] fill-current max-640:w-[25px] max-640:h-[25px] max-380:w-[23px] max-380:h-[23px]">
                 <use href="#s-fb" />
               </svg>
             </a>
             {" "}
-            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#e4405f] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href="https://www.instagram.com/jrctranslation/" target="_blank" rel="noopener" aria-label="Instagram">
+            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#e4405f] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href={CONTACT.instagram} target="_blank" rel="noopener" aria-label="Instagram">
               <svg className="w-[30px] h-[30px] fill-current max-640:w-[25px] max-640:h-[25px] max-380:w-[23px] max-380:h-[23px]">
                 <use href="#s-ig" />
               </svg>
             </a>
             {" "}
-            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#0a66c2] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href="https://www.linkedin.com/company/jordan-river-center-for-certified-translation/home/" target="_blank" rel="noopener" aria-label="LinkedIn">
+            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#0a66c2] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href={CONTACT.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">
               <svg className="w-[30px] h-[30px] fill-current max-640:w-[25px] max-640:h-[25px] max-380:w-[23px] max-380:h-[23px]">
                 <use href="#s-in" />
               </svg>
             </a>
             {" "}
-            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#25d366] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href="https://wa.me/962776053228" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <a className="w-[46px] h-[46px] rounded-[50%] grid place-items-center bg-white text-[#25d366] [transition:background_.2s,color_.2s,transform_.2s] hover:bg-brand-red hover:text-white hover:[transform:translateY(-2px)] max-640:w-[38px] max-640:h-[38px] max-380:w-[35px] max-380:h-[35px]" href={CONTACT.waHref} target="_blank" rel="noopener" aria-label="WhatsApp">
               <svg className="w-[30px] h-[30px] fill-current max-640:w-[25px] max-640:h-[25px] max-380:w-[23px] max-380:h-[23px]">
                 <use href="#s-wa" />
               </svg>
@@ -147,17 +148,17 @@ export default async function Header({ lang, page, name }: { lang: Lang; page: s
             </Link>
           </nav>
           <div className="header-actions flex items-center gap-[12px] max-380:gap-[6px] min-961:max-1080:gap-[8px]">
-            <a className="header-wa inline-grid place-items-center w-[38px] h-[38px] flex-[0_0_auto] rounded-[50%] bg-[#25d366] text-white [transition:transform_.2s,background_.2s] hover:bg-[#1fc35c] hover:[transform:translateY(-2px)] max-640:hidden" href="https://wa.me/962776053228" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <a className="header-wa inline-grid place-items-center w-[38px] h-[38px] flex-[0_0_auto] rounded-[50%] bg-[#25d366] text-white [transition:transform_.2s,background_.2s] hover:bg-[#1fc35c] hover:[transform:translateY(-2px)] max-640:hidden" href={CONTACT.waHref} target="_blank" rel="noopener" aria-label="WhatsApp">
               <svg className="icon icon-fill w-[20px] h-[20px] flex-[0_0_auto] fill-current stroke-none [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]">
                 <use href="#s-wa" />
               </svg>
             </a>
             {" "}
-            <a className="header-phone inline-flex items-center gap-[10px] font-extrabold text-[19px] text-navy whitespace-nowrap [transition:color_.2s] hover:text-brand-red" href="tel:+962776053228">
+            <a className="header-phone inline-flex items-center gap-[10px] font-extrabold text-[19px] text-navy whitespace-nowrap [transition:color_.2s] hover:text-brand-red" href={CONTACT.telHref}>
               <svg className="icon w-[38px] h-[38px] flex-[0_0_auto] fill-none stroke-current [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round] p-[9px] rounded-[50%] bg-brand-red text-white max-380:w-[34px] max-380:h-[34px] max-380:p-[8px]">
                 <use href="#i-phone" />
               </svg>
-              <span className="max-1340:absolute max-1340:w-[1px] max-1340:h-[1px] max-1340:overflow-hidden max-1340:[clip-path:inset(50%)] max-1340:whitespace-nowrap" dir="ltr">+962-776053228</span>
+              <span className="max-1340:absolute max-1340:w-[1px] max-1340:h-[1px] max-1340:overflow-hidden max-1340:[clip-path:inset(50%)] max-1340:whitespace-nowrap" dir="ltr">{CONTACT.phone}</span>
             </a>
             <Link prefetch={false} className="lang-toggle border-[3px] border-solid border-blue bg-white rounded-[999px] py-[8px] px-[14px] font-semibold text-[14px] cursor-pointer inline-flex gap-[6px] items-center text-navy [font-family:var(--f-cairo),var(--f-inter),'Cairo','Inter',sans-serif] whitespace-nowrap hover:border-blue max-380:py-[6px] max-380:px-[8px]" href={altPath}>
               <svg className="icon w-[1.1em] h-[1.1em] flex-[0_0_auto] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]">

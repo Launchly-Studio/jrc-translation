@@ -9,6 +9,8 @@ import Enhance from "@/components/Enhance";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata, type PageInfo } from "@/lib/seo";
 import type { Lang } from "@/lib/site";
+import { CONTACT } from "@/lib/contact";
+import { img } from "@/lib/images";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -39,13 +41,13 @@ export default async function Page({ params }: Props) {
   const t = await getTranslations({ locale: lang, namespace: "home" });
   return (
     <>
-      <link rel="preload" as="image" fetchPriority="high" media="(max-width: 900px)" href={`/assets/hero-certified-client${lang === "ar" ? "-ar-v2" : ""}-sm.webp`} />
-      <link rel="preload" as="image" fetchPriority="high" media="(min-width: 900.02px)" href={`/assets/hero-certified-client${lang === "ar" ? "-ar-v2" : ""}.webp`} />
+      <link rel="preload" as="image" fetchPriority="high" media="(max-width: 900px)" href={img(lang === "ar" ? "/assets/hero-certified-client-ar-v2-sm.webp" : "/assets/hero-certified-client-sm.webp")} />
+      <link rel="preload" as="image" fetchPriority="high" media="(min-width: 900.02px)" href={img(lang === "ar" ? "/assets/hero-certified-client-ar-v2.webp" : "/assets/hero-certified-client.webp")} />
       <Sprite />
       <Header lang={lang} page="home" name="index" />
       <main>
         <section className="hero relative min-h-[min(60vh,520px)] flex items-center text-white overflow-hidden bg-navy after:[content:''] after:absolute after:inset-0 after:[background:linear-gradient(0deg,var(--navy)_0,rgba(11,22,64,0)_150px),linear-gradient(90deg,rgba(11,22,64,.94)_0%,rgba(11,22,64,.78)_45%,rgba(11,22,64,.35)_100%)] ar:after:[background:linear-gradient(0deg,var(--navy)_0,rgba(11,22,64,0)_150px),linear-gradient(270deg,rgba(11,22,64,.94)_0%,rgba(11,22,64,.78)_45%,rgba(11,22,64,.35)_100%)] max-640:after:[background:linear-gradient(0deg,var(--navy)_0,rgba(11,22,64,0)_150px),rgba(11,22,64,.76)] max-640:ar:after:[background:linear-gradient(0deg,var(--navy)_0,rgba(11,22,64,0)_150px),rgba(11,22,64,.76)] max-640:flex-col max-640:items-stretch" id="home">
-          <div className="hero-slide img-certified active absolute inset-0 bg-cover bg-center opacity-[0] [transition:opacity_1.2s,transform_7s] [will-change:transform,background-position] [background-image:url('/assets/hero-certified-client.webp')] [&.active]:opacity-[1] rtl:[background-image:url('/assets/hero-certified-client-ar-v2.webp')] max-900:[background-image:url('/assets/hero-certified-client-sm.webp')] max-900:rtl:[background-image:url('/assets/hero-certified-client-ar-v2-sm.webp')] motion-reduce:[transition:opacity_.3s]" style={{ backgroundPosition: "72% 30%" }} />
+          <div className="hero-slide img-certified active absolute inset-0 bg-cover bg-center opacity-[0] [transition:opacity_1.2s,transform_7s] [will-change:transform,background-position] [background-image:var(--a-hero-certified-client)] [&.active]:opacity-[1] rtl:[background-image:var(--a-hero-certified-client-ar-v2)] max-900:[background-image:var(--a-hero-certified-client-sm)] max-900:rtl:[background-image:var(--a-hero-certified-client-ar-v2-sm)] motion-reduce:[transition:opacity_.3s]" style={{ backgroundPosition: "72% 30%" }} />
           <div className="hero-slide img-interpreters later absolute inset-0 bg-cover bg-center opacity-[0] [transition:opacity_1.2s,transform_7s] [will-change:transform,background-position] [&.active]:opacity-[1] motion-reduce:[transition:opacity_.3s]" style={{ backgroundPosition: "center 30%" }} />
           <div className="hero-slide img-military later absolute inset-0 bg-cover bg-center opacity-[0] [transition:opacity_1.2s,transform_7s] [will-change:transform,background-position] [&.active]:opacity-[1] motion-reduce:[transition:opacity_.3s]" style={{ backgroundPosition: "center 35%" }} />
           <div className="container w-[min(1200px,100%_-_32px)] mx-auto relative z-[2] pt-[46px] px-0 pb-[124px] max-640:pt-[48px] max-640:px-0 max-640:pb-[20px] max-640:my-auto">
@@ -179,13 +181,13 @@ export default async function Page({ params }: Props) {
             </h2>
             <div className="stamps grid grid-cols-[1fr_1.25fr_1fr] items-center gap-[clamp(16px,4vw,56px)] max-w-[1000px] mx-auto max-640:grid-cols-[1fr_1fr]">
               <div className="stamp cursor-pointer [-webkit-tap-highlight-color:transparent] [.stamps_&.press]:[animation:stampPress_.45s] motion-reduce:[.stamps_&.press]:[animation:none]" style={{ "--r": "-8deg" } as React.CSSProperties}>
-                <Image className="w-full h-auto [filter:drop-shadow(rgba(11,22,64,.1)_0px_10px_18px)]" src="/assets/stamp-certified-translation.webp" alt={t("altCertifiedTranslationStampOf")} width={720} height={661} sizes="(max-width: 640px) 60vw, 360px" />
+                <Image className="w-full h-auto [filter:drop-shadow(rgba(11,22,64,.1)_0px_10px_18px)]" src={img("/assets/stamp-certified-translation.webp")} alt={t("altCertifiedTranslationStampOf")} width={720} height={661} sizes="(max-width: 640px) 60vw, 360px" />
               </div>
               <div className="stamp cursor-pointer [-webkit-tap-highlight-color:transparent] max-640:[grid-area:1_/_1_/_auto_/_-1] max-640:w-[80%] max-640:mx-auto" style={{ "--r": "0deg" } as React.CSSProperties}>
-                <Image className="w-full h-auto [filter:drop-shadow(rgba(11,22,64,.1)_0px_10px_18px)]" src="/assets/jrc-logo-languages-r6.webp" alt={t("altJordanRiverCenterFor")} width={720} height={695} sizes="(max-width: 640px) 60vw, 360px" />
+                <Image className="w-full h-auto [filter:drop-shadow(rgba(11,22,64,.1)_0px_10px_18px)]" src={img("/assets/jrc-logo-languages-r6.webp")} alt={t("altJordanRiverCenterFor")} width={720} height={695} sizes="(max-width: 640px) 60vw, 360px" />
               </div>
               <div className="stamp cursor-pointer [-webkit-tap-highlight-color:transparent]" style={{ "--r": "7deg" } as React.CSSProperties}>
-                <Image className="w-full h-auto [filter:drop-shadow(rgba(11,22,64,.1)_0px_10px_18px)]" src="/assets/stamp-sworn-translation.webp" alt={t("altSwornTranslationStampOf")} width={720} height={711} sizes="(max-width: 640px) 60vw, 360px" />
+                <Image className="w-full h-auto [filter:drop-shadow(rgba(11,22,64,.1)_0px_10px_18px)]" src={img("/assets/stamp-sworn-translation.webp")} alt={t("altSwornTranslationStampOf")} width={720} height={711} sizes="(max-width: 640px) 60vw, 360px" />
               </div>
             </div>
           </div>
@@ -194,7 +196,7 @@ export default async function Page({ params }: Props) {
           <div className="container w-[min(1200px,100%_-_32px)] mx-auto">
             <div className="about-grid grid grid-cols-[1fr_1.1fr] gap-[64px] items-stretch max-960:grid-cols-[1fr]">
               <div className="about-media whole reveal relative min-h-0 rounded-card [box-shadow:var(--shadow-card)] overflow-hidden aspect-[4/3] self-center">
-                <Image className="absolute inset-0 w-full h-full object-cover [transition:transform_1.2s_cubic-bezier(.2,.7,.2,1)]" src="/assets/office-entrance.webp" sizes="(max-width: 960px) 100vw, 600px" alt={t("altEntranceOfTheJordan")} width={1448} height={1086} />
+                <Image className="absolute inset-0 w-full h-full object-cover [transition:transform_1.2s_cubic-bezier(.2,.7,.2,1)]" src={img("/assets/office-entrance.webp")} sizes="(max-width: 960px) 100vw, 600px" alt={t("altEntranceOfTheJordan")} width={1448} height={1086} />
               </div>
               <div className="about-text reveal">
                 <div className="eyebrow eyebrow-name inline-flex items-center gap-[10px] text-[14px] font-bold tracking-[.14em] uppercase text-brand-red mb-[14px] ar:tracking-[0px] ar:text-[17px] ar:text-blue before:[content:''] before:w-[28px] before:h-[2px] before:bg-current">
@@ -227,11 +229,11 @@ export default async function Page({ params }: Props) {
             </div>
           </div>
         </section>
-        <section className="section military py-[96px] px-0 [background:linear-gradient(rgba(37,45,244,.94),rgba(37,45,244,.94)),url('/assets/hero-3.webp')_center_center_/_cover_fixed] text-white max-960:[background-attachment:scroll] max-640:py-[70px] max-640:px-0" id="military">
+        <section className="section military py-[96px] px-0 [background:linear-gradient(rgba(37,45,244,.94),rgba(37,45,244,.94)),var(--a-hero-3)_center_center_/_cover_fixed] text-white max-960:[background-attachment:scroll] max-640:py-[70px] max-640:px-0" id="military">
           <div className="container w-[min(1200px,100%_-_32px)] mx-auto">
             <div className="military-grid grid grid-cols-[1fr_1fr] gap-[64px] items-center max-960:grid-cols-[1fr] max-960:gap-[36px]">
               <div className="military-media reveal from-start relative aspect-[3/2] rounded-card overflow-hidden [box-shadow:rgba(0,0,0,.35)_0px_30px_60px] after:[content:''] after:absolute after:inset-0 after:rounded-[inherit] after:[box-shadow:rgba(227,200,141,.45)_0px_0px_0px_3px_inset] after:pointer-events-none">
-                <Image className="w-full h-full object-cover" src="/assets/military-sand-table-briefing.webp" sizes="(max-width: 960px) 100vw, 568px" alt={t("altMilitaryInterpreterExplainingA")} width={1536} height={1024} />
+                <Image className="w-full h-full object-cover" src={img("/assets/military-sand-table-briefing.webp")} sizes="(max-width: 960px) 100vw, 568px" alt={t("altMilitaryInterpreterExplainingA")} width={1536} height={1024} />
               </div>
               <div className="military-text reveal from-end">
                 <div className="eyebrow inline-flex items-center gap-[10px] text-[14px] font-bold tracking-[.14em] uppercase text-white mb-[14px] ar:tracking-[0px] ar:text-[17px] before:[content:''] before:w-[28px] before:h-[2px] before:bg-current">
@@ -777,7 +779,7 @@ export default async function Page({ params }: Props) {
             <div className="clients-grid grid grid-cols-[repeat(3,1fr)] gap-[22px] max-1080:grid-cols-[repeat(2,1fr)] max-640:gap-[14px]">
               <div className="client reveal bg-white border border-solid border-line rounded-card py-[26px] px-[22px] text-center hover:[box-shadow:var(--shadow-card)] hover:border-transparent max-640:py-[18px] max-640:px-[12px]">
                 <div className="client-logo h-[90px] grid place-items-center mb-[16px] max-640:h-[64px]">
-                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src="/assets/clients/mop.webp" alt={t("altMinistryOfPlanningInternational")} width={244} height={83} sizes="160px" />
+                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src={img("/assets/clients/mop.webp")} alt={t("altMinistryOfPlanningInternational")} width={244} height={83} sizes="160px" />
                 </div>
                 <p className="font-bold text-navy text-[16px] text-center max-640:text-[14px]">
                   <span>{t("ministryOfPlanningInternationalCooperation")}</span>
@@ -785,7 +787,7 @@ export default async function Page({ params }: Props) {
               </div>
               <div className="client reveal bg-white border border-solid border-line rounded-card py-[26px] px-[22px] text-center hover:[box-shadow:var(--shadow-card)] hover:border-transparent max-640:py-[18px] max-640:px-[12px]">
                 <div className="client-logo h-[90px] grid place-items-center mb-[16px] max-640:h-[64px]">
-                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src="/assets/clients/gam.webp" alt={t("altGreaterAmmanMunicipality")} width={142} height={90} sizes="160px" />
+                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src={img("/assets/clients/gam.webp")} alt={t("altGreaterAmmanMunicipality")} width={142} height={90} sizes="160px" />
                 </div>
                 <p className="font-bold text-navy text-[16px] text-center max-640:text-[14px]">
                   <span>{t("greaterAmmanMunicipality")}</span>
@@ -793,7 +795,7 @@ export default async function Page({ params }: Props) {
               </div>
               <div className="client reveal bg-white border border-solid border-line rounded-card py-[26px] px-[22px] text-center hover:[box-shadow:var(--shadow-card)] hover:border-transparent max-640:py-[18px] max-640:px-[12px]">
                 <div className="client-logo h-[90px] grid place-items-center mb-[16px] max-640:h-[64px]">
-                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src="/assets/clients/acted.webp" alt={t("altActedJordan")} width={360} height={139} sizes="160px" />
+                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src={img("/assets/clients/acted.webp")} alt={t("altActedJordan")} width={360} height={139} sizes="160px" />
                 </div>
                 <p className="font-bold text-navy text-[16px] text-center max-640:text-[14px]">
                   <span>{t("actedJordan")}</span>
@@ -801,7 +803,7 @@ export default async function Page({ params }: Props) {
               </div>
               <div className="client reveal bg-white border border-solid border-line rounded-card py-[26px] px-[22px] text-center hover:[box-shadow:var(--shadow-card)] hover:border-transparent max-640:py-[18px] max-640:px-[12px]">
                 <div className="client-logo h-[90px] grid place-items-center mb-[16px] max-640:h-[64px]">
-                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src="/assets/clients/modee.webp" alt={t("altMinistryOfDigitalEconomy")} width={190} height={83} sizes="160px" />
+                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src={img("/assets/clients/modee.webp")} alt={t("altMinistryOfDigitalEconomy")} width={190} height={83} sizes="160px" />
                 </div>
                 <p className="font-bold text-navy text-[16px] text-center max-640:text-[14px]">
                   <span>{t("ministryOfDigitalEconomyAnd")}</span>
@@ -809,7 +811,7 @@ export default async function Page({ params }: Props) {
               </div>
               <div className="client reveal bg-white border border-solid border-line rounded-card py-[26px] px-[22px] text-center hover:[box-shadow:var(--shadow-card)] hover:border-transparent max-640:py-[18px] max-640:px-[12px]">
                 <div className="client-logo h-[90px] grid place-items-center mb-[16px] max-640:h-[64px]">
-                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src="/assets/clients/psd.webp" alt={t("altPublicSecurityDirectorate")} width={233} height={84} sizes="160px" />
+                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src={img("/assets/clients/psd.webp")} alt={t("altPublicSecurityDirectorate")} width={233} height={84} sizes="160px" />
                 </div>
                 <p className="font-bold text-navy text-[16px] text-center max-640:text-[14px]">
                   <span>{t("publicSecurityDirectorate")}</span>
@@ -817,7 +819,7 @@ export default async function Page({ params }: Props) {
               </div>
               <div className="client reveal bg-white border border-solid border-line rounded-card py-[26px] px-[22px] text-center hover:[box-shadow:var(--shadow-card)] hover:border-transparent max-640:py-[18px] max-640:px-[12px]">
                 <div className="client-logo h-[90px] grid place-items-center mb-[16px] max-640:h-[64px]">
-                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src="/assets/clients/state.webp" alt={t("altAtaProgramJordan")} width={240} height={240} sizes="160px" />
+                  <Image className="max-h-[90px] max-w-full w-auto object-contain [transition:transform_.35s] max-640:max-h-[64px]" src={img("/assets/clients/state.webp")} alt={t("altAtaProgramJordan")} width={240} height={240} sizes="160px" />
                 </div>
                 <p className="font-bold text-navy text-[16px] text-center max-640:text-[14px]">
                   <span>{t("ataProgramJordan")}</span>
@@ -851,7 +853,7 @@ export default async function Page({ params }: Props) {
                     <h3 className="font-body text-[16.5px] font-bold mb-[2px]">
                       <span>{t("phoneWhatsapp")}</span>
                     </h3>
-                    <a className="text-muted text-[16px] hover:text-blue" href="tel:+962776053228" dir="ltr">+962-776053228</a>
+                    <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.telHref} dir="ltr">{CONTACT.phone}</a>
                   </div>
                 </div>
                 <div className="c-item flex gap-[16px] items-start bg-white rounded-card p-[22px] [box-shadow:var(--shadow-card)]">
@@ -864,7 +866,7 @@ export default async function Page({ params }: Props) {
                     <h3 className="font-body text-[16.5px] font-bold mb-[2px]">
                       <span>{t("email")}</span>
                     </h3>
-                    <a className="text-muted text-[16px] hover:text-blue" href="mailto:info@jrc-translation.com">info@jrc-translation.com</a>
+                    <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.mailHref}>{CONTACT.email}</a>
                   </div>
                 </div>
                 <div className="c-item flex gap-[16px] items-start bg-white rounded-card p-[22px] [box-shadow:var(--shadow-card)]">
@@ -878,7 +880,7 @@ export default async function Page({ params }: Props) {
                       <span>{t("office")}</span>
                     </h3>
                     <p className="text-muted text-[16px] text-start">{t("queenRaniaAlAbdullahStreet")}</p>
-                    <a className="map-link text-navy text-[16px] inline-flex items-center gap-[6px] min-h-[44px] mt-[6px] font-bold underline [text-underline-offset:4px] hover:text-blue" href="https://maps.app.goo.gl/UBt6GQNepTBSjN7G9" target="_blank" rel="noopener">
+                    <a className="map-link text-navy text-[16px] inline-flex items-center gap-[6px] min-h-[44px] mt-[6px] font-bold underline [text-underline-offset:4px] hover:text-blue" href={CONTACT.mapsLink} target="_blank" rel="noopener">
                       <svg className="icon w-[18px] h-[18px] flex-[0_0_auto] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]">
                         <use href="#i-pin" />
                       </svg>
@@ -896,7 +898,7 @@ export default async function Page({ params }: Props) {
                     <h3 className="font-body text-[16.5px] font-bold mb-[2px]">
                       <span>{t("followUs")}</span>
                     </h3>
-                    <p className="text-muted text-[16px] text-start"><a className="text-muted text-[16px] hover:text-blue" href="https://www.facebook.com/jrctranslation/" target="_blank" rel="noopener">Facebook</a> · <a className="text-muted text-[16px] hover:text-blue" href="https://www.instagram.com/jrctranslation/" target="_blank" rel="noopener">Instagram</a> · <a className="text-muted text-[16px] hover:text-blue" href="https://www.linkedin.com/company/jordan-river-center-for-certified-translation/home/" target="_blank" rel="noopener">LinkedIn</a></p>
+                    <p className="text-muted text-[16px] text-start"><a className="text-muted text-[16px] hover:text-blue" href={CONTACT.facebook} target="_blank" rel="noopener">Facebook</a> · <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a> · <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
                   </div>
                 </div>
               </div>
@@ -978,7 +980,7 @@ export default async function Page({ params }: Props) {
               </form>
             </div>
             <div className="map reveal mt-[40px] rounded-card overflow-hidden [box-shadow:var(--shadow-card)] h-[360px]">
-              <iframe className="w-full h-full [border:0px]" title="JRC office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Jordan%20River%20Center%20for%20Certified%20Translation%2C%20Opposite%20North%20Amman%20Court%2C%20Amman&z=18&output=embed" />
+              <iframe className="w-full h-full [border:0px]" title="JRC office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={CONTACT.mapEmbed} />
             </div>
           </div>
         </section>
@@ -993,7 +995,7 @@ export default async function Page({ params }: Props) {
                   <span>{t("sendUsYourDocumentToday")}</span>
                 </p>
               </div>
-              <a href="https://wa.me/962776053228" target="_blank" rel="noopener" className="btn btn-wa btn-lg inline-flex items-center gap-[12px] py-[17px] px-[34px] rounded-[999px] font-bold text-[18px] [transition:transform_.2s,background_.2s,color_.2s,box-shadow_.2s] cursor-pointer [border:0px] [font-family:inherit] relative overflow-hidden isolate bg-[#25d366] text-navy [box-shadow:rgba(37,211,102,.35)_0px_10px_26px] after:[content:''] after:absolute after:top-0 after:bottom-0 after:left-[-75%] after:w-[50%] after:z-[-1] after:[background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent)] after:[transform:skewX(-20deg)] after:[transition:left_.6s] after:pointer-events-none hover:after:left-[125%] rtl:after:left-auto rtl:after:right-[-75%] rtl:after:[transform:skewX(20deg)] rtl:after:[transition:right_.6s] rtl:hover:after:left-auto rtl:hover:after:right-[125%] hover:bg-[#1fc35c] hover:[transform:translateY(-2px)] motion-reduce:after:hidden">
+              <a href={CONTACT.waHref} target="_blank" rel="noopener" className="btn btn-wa btn-lg inline-flex items-center gap-[12px] py-[17px] px-[34px] rounded-[999px] font-bold text-[18px] [transition:transform_.2s,background_.2s,color_.2s,box-shadow_.2s] cursor-pointer [border:0px] [font-family:inherit] relative overflow-hidden isolate bg-[#25d366] text-navy [box-shadow:rgba(37,211,102,.35)_0px_10px_26px] after:[content:''] after:absolute after:top-0 after:bottom-0 after:left-[-75%] after:w-[50%] after:z-[-1] after:[background:linear-gradient(120deg,transparent,rgba(255,255,255,.35),transparent)] after:[transform:skewX(-20deg)] after:[transition:left_.6s] after:pointer-events-none hover:after:left-[125%] rtl:after:left-auto rtl:after:right-[-75%] rtl:after:[transform:skewX(20deg)] rtl:after:[transition:right_.6s] rtl:hover:after:left-auto rtl:hover:after:right-[125%] hover:bg-[#1fc35c] hover:[transform:translateY(-2px)] motion-reduce:after:hidden">
                 <svg className="icon icon-fill w-[1.3em] h-[1.3em] flex-[0_0_auto] fill-current stroke-none [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]">
                   <use href="#s-wa" />
                 </svg>

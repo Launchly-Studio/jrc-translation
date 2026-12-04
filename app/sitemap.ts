@@ -1,12 +1,14 @@
 import type { MetadataRoute } from "next";
 import { PAGES } from "@/lib/pages";
 import { LANGS, SITE, pathOf } from "@/lib/site";
+import { allPosts } from "@/lib/blog";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
-  return PAGES.flatMap((name) =>
+  const posts = (await allPosts()).map((p) => "blog-" + p.slug);
+  return [...PAGES, ...posts].flatMap((name) =>
     LANGS.map((lang) => ({
       url: SITE + pathOf(lang, name),
       lastModified,

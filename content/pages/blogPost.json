@@ -1,0 +1,22 @@
+{
+  "allArticles": {
+    "en": "All articles",
+    "ar": "جميع المقالات"
+  },
+  "like": {
+    "en": "Like",
+    "ar": "إعجاب"
+  },
+  "linkCopied": {
+    "en": "Link copied",
+    "ar": "تم نسخ الرابط"
+  },
+  "share": {
+    "en": "Share",
+    "ar": "شارك"
+  },
+  "whatsappUs": {
+    "en": "WhatsApp us",
+    "ar": "راسلنا عبر واتساب"
+  }
+}

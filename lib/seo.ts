@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { NAME, SITE, pathOf, type Lang } from "./site";
+import { CONTACT } from "@/lib/contact";
 
 export type PageInfo = {
   name: string;
@@ -42,8 +43,8 @@ export function organisation(lang: Lang) {
     alternateName: NAME.ar,
     url: SITE + pathOf(lang, "index"),
     logo: SITE + "/assets/logo.png",
-    telephone: "+962776053228",
-    email: "info@jrc-translation.com",
+    telephone: CONTACT.phoneIntl,
+    email: CONTACT.email,
     foundingDate: "2017",
     address: {
       "@type": "PostalAddress",
@@ -52,11 +53,11 @@ export function organisation(lang: Lang) {
       postalCode: "11941",
       addressCountry: "JO",
     },
-    hasMap: "https://maps.app.goo.gl/UBt6GQNepTBSjN7G9",
+    hasMap: CONTACT.mapsLink,
     sameAs: [
-      "https://www.facebook.com/jrctranslation/",
-      "https://www.instagram.com/jrctranslation/",
-      "https://www.linkedin.com/company/jordan-river-center-for-certified-translation/home/",
+      CONTACT.facebook,
+      CONTACT.instagram,
+      CONTACT.linkedin,
     ],
   };
 }

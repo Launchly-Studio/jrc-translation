@@ -8,6 +8,8 @@ import Enhance from "@/components/Enhance";
 import JsonLd from "@/components/JsonLd";
 import { buildMetadata, type PageInfo } from "@/lib/seo";
 import type { Lang } from "@/lib/site";
+import { CONTACT } from "@/lib/contact";
+import { cssUrl } from "@/lib/images";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -79,7 +81,7 @@ export default async function Page({ params }: Props) {
       <Sprite />
       <Header lang={lang} page="contact" name="contact" />
       <main>
-        <section className="page-hero relative bg-cover bg-center text-white pt-[110px] px-0 pb-[90px] [will-change:transform,background-position] before:[content:''] before:absolute before:inset-0 before:[background:linear-gradient(90deg,rgba(11,22,64,.85)_0%,rgba(11,22,64,.45)_55%,rgba(11,22,64,.15)_100%)] ar:before:[background:linear-gradient(270deg,rgba(11,22,64,.85)_0%,rgba(11,22,64,.45)_55%,rgba(11,22,64,.15)_100%)] max-640:before:[background:linear-gradient(rgba(11,22,64,.72)_0%,rgba(11,22,64,.86)_100%)] max-640:ar:before:[background:linear-gradient(rgba(11,22,64,.72)_0%,rgba(11,22,64,.86)_100%)]" style={{ backgroundImage: "url('/assets/banner-contact.webp')", backgroundPosition: "center 30%" }}>
+        <section className="page-hero relative bg-cover bg-center text-white pt-[110px] px-0 pb-[90px] [will-change:transform,background-position] before:[content:''] before:absolute before:inset-0 before:[background:linear-gradient(90deg,rgba(11,22,64,.85)_0%,rgba(11,22,64,.45)_55%,rgba(11,22,64,.15)_100%)] ar:before:[background:linear-gradient(270deg,rgba(11,22,64,.85)_0%,rgba(11,22,64,.45)_55%,rgba(11,22,64,.15)_100%)] max-640:before:[background:linear-gradient(rgba(11,22,64,.72)_0%,rgba(11,22,64,.86)_100%)] max-640:ar:before:[background:linear-gradient(rgba(11,22,64,.72)_0%,rgba(11,22,64,.86)_100%)]" style={{ backgroundImage: cssUrl("/assets/banner-contact.webp"), backgroundPosition: "center 30%" }}>
           <div className="container w-[min(1200px,100%_-_32px)] mx-auto relative">
             <nav className="crumbs flex flex-wrap gap-[10px] text-[14px] text-gold opacity-[0] [animation-duration:.8s] [animation-timing-function:cubic-bezier(.2,.7,.2,1)] [animation-iteration-count:1] [animation-direction:normal] [animation-fill-mode:forwards] [animation-play-state:running] [animation-name:fadeUp] [animation-timeline:auto] [animation-range-start:normal] [animation-range-end:normal] [animation-delay:.1s] motion-reduce:[animation-duration:auto] motion-reduce:[animation-timing-function:ease] motion-reduce:[animation-iteration-count:1] motion-reduce:[animation-direction:normal] motion-reduce:[animation-fill-mode:none] motion-reduce:[animation-play-state:running] motion-reduce:[animation-name:none] motion-reduce:[animation-timeline:auto] motion-reduce:[animation-range-start:normal] motion-reduce:[animation-range-end:normal] motion-reduce:opacity-[1]" aria-label="Breadcrumb">
               <Link className="text-[#c9d2ee] hover:text-blue" href={`/${lang}/`}>
@@ -121,7 +123,7 @@ export default async function Page({ params }: Props) {
                     <h3 className="font-body text-[16.5px] font-bold mb-[2px]">
                       <span>{t("phoneWhatsapp")}</span>
                     </h3>
-                    <a className="text-muted text-[16px] hover:text-blue" href="tel:+962776053228" dir="ltr">+962-776053228</a>
+                    <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.telHref} dir="ltr">{CONTACT.phone}</a>
                   </div>
                 </div>
                 <div className="c-item flex gap-[16px] items-start bg-white rounded-card p-[22px] [box-shadow:var(--shadow-card)]">
@@ -134,7 +136,7 @@ export default async function Page({ params }: Props) {
                     <h3 className="font-body text-[16.5px] font-bold mb-[2px]">
                       <span>{t("email")}</span>
                     </h3>
-                    <a className="text-muted text-[16px] hover:text-blue" href="mailto:info@jrc-translation.com">info@jrc-translation.com</a>
+                    <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.mailHref}>{CONTACT.email}</a>
                   </div>
                 </div>
                 <div className="c-item flex gap-[16px] items-start bg-white rounded-card p-[22px] [box-shadow:var(--shadow-card)]">
@@ -148,7 +150,7 @@ export default async function Page({ params }: Props) {
                       <span>{t("office")}</span>
                     </h3>
                     <p className="text-muted text-[16px] text-start">{t("queenRaniaAlAbdullahStreet")}</p>
-                    <a className="map-link text-navy text-[16px] inline-flex items-center gap-[6px] min-h-[44px] mt-[6px] font-bold underline [text-underline-offset:4px] hover:text-blue" href="https://maps.app.goo.gl/UBt6GQNepTBSjN7G9" target="_blank" rel="noopener">
+                    <a className="map-link text-navy text-[16px] inline-flex items-center gap-[6px] min-h-[44px] mt-[6px] font-bold underline [text-underline-offset:4px] hover:text-blue" href={CONTACT.mapsLink} target="_blank" rel="noopener">
                       <svg className="icon w-[18px] h-[18px] flex-[0_0_auto] fill-none stroke-current [stroke-width:1.8] [stroke-linecap:round] [stroke-linejoin:round]">
                         <use href="#i-pin" />
                       </svg>
@@ -166,7 +168,7 @@ export default async function Page({ params }: Props) {
                     <h3 className="font-body text-[16.5px] font-bold mb-[2px]">
                       <span>{t("followUs")}</span>
                     </h3>
-                    <p className="text-muted text-[16px] text-start"><a className="text-muted text-[16px] hover:text-blue" href="https://www.facebook.com/jrctranslation/" target="_blank" rel="noopener">Facebook</a> · <a className="text-muted text-[16px] hover:text-blue" href="https://www.instagram.com/jrctranslation/" target="_blank" rel="noopener">Instagram</a> · <a className="text-muted text-[16px] hover:text-blue" href="https://www.linkedin.com/company/jordan-river-center-for-certified-translation/home/" target="_blank" rel="noopener">LinkedIn</a></p>
+                    <p className="text-muted text-[16px] text-start"><a className="text-muted text-[16px] hover:text-blue" href={CONTACT.facebook} target="_blank" rel="noopener">Facebook</a> · <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a> · <a className="text-muted text-[16px] hover:text-blue" href={CONTACT.linkedin} target="_blank" rel="noopener">LinkedIn</a></p>
                   </div>
                 </div>
               </div>
@@ -248,7 +250,7 @@ export default async function Page({ params }: Props) {
               </form>
             </div>
             <div className="map reveal mt-[40px] rounded-card overflow-hidden [box-shadow:var(--shadow-card)] h-[360px]">
-              <iframe className="w-full h-full [border:0px]" title="JRC office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Jordan%20River%20Center%20for%20Certified%20Translation%2C%20Opposite%20North%20Amman%20Court%2C%20Amman&z=18&output=embed" />
+              <iframe className="w-full h-full [border:0px]" title="JRC office location" loading="lazy" referrerPolicy="no-referrer-when-downgrade" src={CONTACT.mapEmbed} />
             </div>
           </div>
         </section>

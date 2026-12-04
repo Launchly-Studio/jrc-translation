@@ -1,0 +1,82 @@
+{
+  "alJubaihaQueenRaniaStreet": {
+    "en": "Al Jubaiha, Queen Rania Street, Opposite North Amman Court",
+    "ar": "الجبيهة، شارع الملكة رانيا – مقابل محكمة شمال عمّان"
+  },
+  "workingHoursDailyFrom9": {
+    "en": "Working Hours: Daily, from 9:00 AM to 7:00 PM",
+    "ar": "ساعات العمل 9 صباحاً الى 7 مساءاً – يومياً"
+  },
+  "altJordanRiverCenterFor": {
+    "en": "Jordan River Center for Certified Translation (JRC) logo",
+    "ar": "شعار مركز نهر الأردن للترجمة المعتمدة"
+  },
+  "jordanRiverCenterForCertified": {
+    "en": "Jordan River Center <span>for Certified Translation</span>",
+    "ar": "مركز نهر الأردن <span>للترجمة المعتمدة</span>"
+  },
+  "since2017": {
+    "en": "Since 2017",
+    "ar": "منذ 2017"
+  },
+  "home": {
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  "about": {
+    "en": "About",
+    "ar": "من نحن"
+  },
+  "services": {
+    "en": "Services",
+    "ar": "خدماتنا"
+  },
+  "translation": {
+    "en": "Translation",
+    "ar": "الترجمة التحريرية"
+  },
+  "interpretation": {
+    "en": "Interpretation",
+    "ar": "الترجمة الفورية"
+  },
+  "militaryDefenseInterpretation": {
+    "en": "Military & Defense Interpretation",
+    "ar": "الترجمة الفورية العسكرية والدفاعية"
+  },
+  "visaImmigrationDocumentsTranslation": {
+    "en": "Visa & Immigration Documents Translation",
+    "ar": "ترجمة وثائق التأشيرات والهجرة"
+  },
+  "aviationSecurityAvsecQhseTraining": {
+    "en": "Aviation Security (AvSec) & QHSE Training Language Services",
+    "ar": "الترجمة الفورية والخدمات اللغوية المتخصصة لدورات أمن الطيران ودورات الجودة والصحة والسلامة والبيئة"
+  },
+  "electronicServices": {
+    "en": "Electronic Services",
+    "ar": "الخدمات الإلكترونية"
+  },
+  "languages": {
+    "en": "Languages",
+    "ar": "اللغات"
+  },
+  "faqs": {
+    "en": "FAQs",
+    "ar": "الأسئلة الشائعة"
+  },
+  "blog": {
+    "en": "Blog",
+    "ar": "المدونة"
+  },
+  "contactUs": {
+    "en": "Contact Us",
+    "ar": "تواصل معنا"
+  },
+  "jo": {
+    "en": "العربية (JO)",
+    "ar": "English (US)"
+  },
+  "switchToArabic": {
+    "en": "Switch to Arabic",
+    "ar": "التبديل إلى الإنجليزية"
+  }
+}

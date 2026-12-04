@@ -1,0 +1,158 @@
+{
+  "metaDescription": {
+    "en": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017.",
+    "ar": "مركز نهر الأردن للترجمة المعتمدة – ترجمة قانونية معتمدة ومصدّقة لدى الكاتب العدل وترجمة الوثائق الرسمية، وخدمات الترجمة الفورية والتتابعية والترجمة الفورية العسكرية في عمّان، الأردن منذ عام 2017."
+  },
+  "metaTitle": {
+    "en": "Languages & Language Pairs | JRC Certified Translation",
+    "ar": "اللغات والأزواج اللغوية | مركز نهر الأردن للترجمة المعتمدة"
+  },
+  "home": {
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  "languages": {
+    "en": "Languages",
+    "ar": "اللغات"
+  },
+  "arabicEnglishSpanishGermanKurdish": {
+    "en": "Arabic, English, Spanish, German, Kurdish, Bengali, Urdu — and more on request.",
+    "ar": "العربية والإنجليزية والإسبانية والألمانية والكردية والبنغالية والأوردية — ولغات أخرى حسب الطلب."
+  },
+  "languagesLanguagePairs": {
+    "en": "Languages & Language Pairs",
+    "ar": "اللغات والأزواج اللغوية"
+  },
+  "weProvideOurProfessionalTranslation": {
+    "en": "We provide our professional translation and interpretation services in the following languages and language pairs:",
+    "ar": "نقدم خدمات الترجمة التحريرية والترجمة الفورية الاحترافية باللغات وأزواج اللغات التالية:"
+  },
+  "arabic": {
+    "en": "Arabic",
+    "ar": "العربية"
+  },
+  "english": {
+    "en": "English",
+    "ar": "الإنجليزية"
+  },
+  "spanish": {
+    "en": "Spanish",
+    "ar": "الإسبانية"
+  },
+  "german": {
+    "en": "German",
+    "ar": "الألمانية"
+  },
+  "kurdish": {
+    "en": "Kurdish",
+    "ar": "الكردية"
+  },
+  "bengali": {
+    "en": "Bengali",
+    "ar": "البنغالية"
+  },
+  "urdu": {
+    "en": "Urdu",
+    "ar": "الأردية"
+  },
+  "otherLanguagesAvailableUponRequest": {
+    "en": "Other languages available upon request",
+    "ar": "لغات أخرى متاحة عند الطلب"
+  },
+  "industries": {
+    "en": "Industries",
+    "ar": "القطاعات"
+  },
+  "sectorsWeServe": {
+    "en": "Sectors We Serve",
+    "ar": "القطاعات التي نخدمها"
+  },
+  "weProvideSpecializedLanguageServices": {
+    "en": "We provide specialized language services to individuals, businesses, government entities, embassies, and international organizations.",
+    "ar": "نقدم خدمات لغوية متخصصة للأفراد والشركات والجهات الحكومية والسفارات والمنظمات الدولية."
+  },
+  "governmentMinistries": {
+    "en": "Government & Ministries",
+    "ar": "الجهات الحكومية والوزارات"
+  },
+  "officialDocumentsTreatiesAndMemoranda": {
+    "en": "Official documents, treaties, and memoranda of understanding.",
+    "ar": "الوثائق الرسمية والمعاهدات ومذكرات التفاهم."
+  },
+  "embassies": {
+    "en": "Embassies",
+    "ar": "السفارات"
+  },
+  "visaImmigrationAndResidencyDocuments": {
+    "en": "Visa, immigration, and residency documents.",
+    "ar": "وثائق التأشيرات والهجرة والإقامة."
+  },
+  "courtsLegalSector": {
+    "en": "Courts & Legal Sector",
+    "ar": "القطاع القانوني والقضائي"
+  },
+  "courtsNotaryPublicOfficesAnd": {
+    "en": "Courts, notary public offices, and law firms.",
+    "ar": "المحاكم، كتاب العدل، مكاتب المحاماة."
+  },
+  "militarySecurityDefenseSector": {
+    "en": "Military, Security & Defense Sector",
+    "ar": "القطاع العسكري والأمني والدفاعي"
+  },
+  "provisionOfMilitaryInterpretersTo": {
+    "en": "Provision of military interpreters to support training programs and military exercises.",
+    "ar": "توفير مترجمين فوريين عسكريين لدعم البرامج التدريبية والمناورات العسكرية."
+  },
+  "corporateCommercialSector": {
+    "en": "Corporate & Commercial Sector",
+    "ar": "الشركات والقطاع التجاري"
+  },
+  "weProvideTranslationServicesFor": {
+    "en": "We provide translation services for company incorporation and registration documents, financial statements, contracts, and commercial and customs records.",
+    "ar": "نقدم وثائق تأسيس وتسجيل الشركات، البيانات المالية، والعقود والسجلات التجارية والجمركية."
+  },
+  "ngosDevelopment": {
+    "en": "NGOs & Development",
+    "ar": "المنظمات الدولية وغير الحكومية"
+  },
+  "programAndProjectDocumentationWorkshop": {
+    "en": "Program and project documentation, workshop materials, reports, and field activity records.",
+    "ar": "وثائق البرامج والمشاريع، ورش العمل، والتقارير والأنشطة الميدانية."
+  },
+  "educationResearch": {
+    "en": "Education & Research",
+    "ar": "التعليم والبحث العلمي"
+  },
+  "certificatesAcademicThesesAndResearch": {
+    "en": "Certificates, academic theses, and research studies.",
+    "ar": "الشهادات والرسائل الأكاديمية والأبحاث العلمية."
+  },
+  "individuals": {
+    "en": "Individuals",
+    "ar": "الأفراد"
+  },
+  "personalDocumentsOfficialRecordsCertificates": {
+    "en": "Personal documents, official records, certificates, visa and immigration documents.",
+    "ar": "المستندات الشخصية، الوثائق الرسمية، الشهادات، وثائق التأشيرات والهجرة."
+  },
+  "aviationAviationSecurity": {
+    "en": "Aviation & Aviation Security",
+    "ar": "الطيران وأمن الطيران"
+  },
+  "specializedLanguageServicesForAviation": {
+    "en": "Specialized language services for Aviation Security (AvSec) training courses.",
+    "ar": "الخدمات اللغوية المتخصصة لدورات أمن الطيران (AvSec)"
+  },
+  "lookingForACertifiedTranslation": {
+    "en": "Looking for a certified translation office near you?",
+    "ar": "تبحث عن مكتب ترجمة معتمد قريب منك؟"
+  },
+  "sendUsYourDocumentToday": {
+    "en": "Send us your document today.",
+    "ar": "أرسل وثيقتك اليوم."
+  },
+  "chatOnWhatsapp": {
+    "en": "Chat on WhatsApp",
+    "ar": "تواصل عبر واتساب"
+  }
+}

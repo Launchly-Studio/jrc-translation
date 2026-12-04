@@ -1,13 +1,8 @@
-// Every page of the site, by the name its old .html file had. The sitemap is made from this list.
+// Every fixed page of the site, by the name its old .html file had. The sitemap is made from this list
+// and the blog posts (lib/blog.ts).
 export const PAGES = [
   "about",
   "blog",
-  "blog-accurate-financial-translation",
-  "blog-certified-translation-amman",
-  "blog-certified-translation-jordan",
-  "blog-immigration-visa-document-translation",
-  "blog-military-interpreting-jordan",
-  "blog-notarised-translation-jordan",
   "certified-translation-amman",
   "contact",
   "electronic-services",

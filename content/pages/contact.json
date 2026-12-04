@@ -1,0 +1,138 @@
+{
+  "metaDescription": {
+    "en": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017.",
+    "ar": "مركز نهر الأردن للترجمة المعتمدة – ترجمة قانونية معتمدة ومصدّقة لدى الكاتب العدل وترجمة الوثائق الرسمية، وخدمات الترجمة الفورية والتتابعية والترجمة الفورية العسكرية في عمّان، الأردن منذ عام 2017."
+  },
+  "metaTitle": {
+    "en": "Contact Us | Certified Translation Office in Amman | JRC",
+    "ar": "تواصل معنا | مكتب ترجمة معتمد في عمّان"
+  },
+  "home": {
+    "en": "Home",
+    "ar": "الرئيسية"
+  },
+  "contactUs": {
+    "en": "Contact Us",
+    "ar": "تواصل معنا"
+  },
+  "alJubaihaQueenRaniaStreet": {
+    "en": "Al Jubaiha, Queen Rania Street, Opposite North Amman Court — call, WhatsApp, or send your documents.",
+    "ar": "الجبيهة، شارع الملكة رانيا – مقابل محكمة شمال عمّان — اتصل بنا أو راسلنا عبر واتساب أو أرسل وثائقك."
+  },
+  "requestAQuote": {
+    "en": "Request a Quote",
+    "ar": "اطلب عرض سعر"
+  },
+  "tellUsWhatYouNeed": {
+    "en": "Tell us what you need translated and we'll get back to you promptly.",
+    "ar": "أخبرنا بما تحتاج إلى ترجمته وسنتواصل معك في أقرب وقت."
+  },
+  "phoneWhatsapp": {
+    "en": "Phone / WhatsApp",
+    "ar": "الهاتف / واتساب"
+  },
+  "email": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني"
+  },
+  "office": {
+    "en": "Office",
+    "ar": "العنوان"
+  },
+  "queenRaniaAlAbdullahStreet": {
+    "en": "Queen Rania Al Abdullah Street, Opposite North Amman Court, Building 349, Akawi & Badad Commercial Complex, Office 102, 1st Floor, Al Jubaiha, Amman 11941, Jordan",
+    "ar": "شارع الملكة رانيا، العبدالله، مقابل محكمة شمال عمّان، بناية 349، مجمع عكاوي وبداد التجاري، مكتب 102، الطابق الأول، الجبيهة، عمّان، الأردن 11941"
+  },
+  "openInGoogleMaps": {
+    "en": "Open in Google Maps",
+    "ar": "افتح الموقع على خرائط جوجل"
+  },
+  "followUs": {
+    "en": "Follow Us",
+    "ar": "تابعنا"
+  },
+  "getAFreeQuote": {
+    "en": "Get a Free Quote",
+    "ar": "احصل على عرض سعر مجاني"
+  },
+  "yourRequestOpensInWhatsapp": {
+    "en": "Fill in your details and we'll get back to you shortly.",
+    "ar": "املأ بياناتك وسنتواصل معك في أقرب وقت."
+  },
+  "requiredNote": {
+    "en": "Required fields",
+    "ar": "حقول مطلوبة"
+  },
+  "fullName": {
+    "en": "Full name",
+    "ar": "الاسم الكامل"
+  },
+  "placeholderYourName": {
+    "en": "Your name",
+    "ar": "اسمك"
+  },
+  "phone": {
+    "en": "Phone",
+    "ar": "رقم الهاتف"
+  },
+  "placeholder07xxxxxxxx": {
+    "en": "07XXXXXXXX",
+    "ar": "07XXXXXXXX"
+  },
+  "placeholderEmail": {
+    "en": "name@example.com",
+    "ar": "name@example.com"
+  },
+  "service": {
+    "en": "Service",
+    "ar": "الخدمة"
+  },
+  "certifiedTranslation": {
+    "en": "Certified Translation",
+    "ar": "ترجمة معتمدة"
+  },
+  "notarizedTranslation": {
+    "en": "Notarized Translation",
+    "ar": "ترجمة مصدّقة لدى الكاتب العدل"
+  },
+  "interpretation": {
+    "en": "Interpretation",
+    "ar": "ترجمة فورية"
+  },
+  "militaryInterpretation": {
+    "en": "Military Interpretation",
+    "ar": "ترجمة فورية عسكرية"
+  },
+  "electronicServices": {
+    "en": "Electronic Services",
+    "ar": "الخدمات الإلكترونية"
+  },
+  "other": {
+    "en": "Other",
+    "ar": "أخرى"
+  },
+  "languages": {
+    "en": "Languages",
+    "ar": "اللغات"
+  },
+  "placeholderEGArabicEnglish": {
+    "en": "e.g. Arabic → English",
+    "ar": "مثال: العربية ← الإنجليزية"
+  },
+  "details": {
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  "placeholderDocumentTypeNumberOf": {
+    "en": "Document type, number of pages, deadline…",
+    "ar": "نوع الوثيقة، عدد الصفحات، موعد التسليم…"
+  },
+  "sendViaWhatsapp": {
+    "en": "Send via WhatsApp",
+    "ar": "إرسال عبر واتساب"
+  },
+  "sendViaEmail": {
+    "en": "Send via Email",
+    "ar": "إرسال بالإيميل"
+  }
+}

@@ -3,6 +3,7 @@ import { Cairo, Inter, Playfair_Display } from "next/font/google";
 import { setRequestLocale } from "next-intl/server";
 import JsonLd from "@/components/JsonLd";
 import { organisation } from "@/lib/seo";
+import { imageCssVars } from "@/lib/images";
 import { LANGS, SITE, type Lang } from "@/lib/site";
 import "../globals.css";
 
@@ -27,6 +28,8 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={lang} dir={lang === "ar" ? "rtl" : "ltr"} className={`${cairo.variable} ${inter.variable} ${playfair.variable}`}>
       <body>
+        {/* The pictures chosen in the dashboard, for backgrounds set in class names and globals.css */}
+        <style dangerouslySetInnerHTML={{ __html: imageCssVars() }} />
         {children}
         <JsonLd data={organisation(lang)} />
       </body>

@@ -98,15 +98,15 @@ p { text-align: justify; }
 .hero-slide { transform: scale(1.06); }
 .hero-slide.active { transform: scale(1); }
 .hero-slide.img-certified { animation: heroFade 1.2s ease .3s backwards, heroZoom 7s ease; }
-.img-interpreters { background-image: url("/assets/hero-interpreters.webp"); }
-html[dir="rtl"] .img-interpreters { background-image: url("/assets/hero-interpreters-rtl.webp"); }
-.img-military { background-image: url("/assets/hero-military-team.webp"); }
-html[dir="rtl"] .img-military { background-image: url("/assets/hero-military-team-rtl.webp"); }
+.img-interpreters { background-image: var(--a-hero-interpreters); }
+html[dir="rtl"] .img-interpreters { background-image: var(--a-hero-interpreters-rtl); }
+.img-military { background-image: var(--a-hero-military-team); }
+html[dir="rtl"] .img-military { background-image: var(--a-hero-military-team-rtl); }
 @media (max-width: 900px) {
-  .img-interpreters { background-image: url("/assets/hero-interpreters-sm.webp"); }
-  html[dir="rtl"] .img-interpreters { background-image: url("/assets/hero-interpreters-rtl-sm.webp"); }
-  .img-military { background-image: url("/assets/hero-military-team-sm.webp"); }
-  html[dir="rtl"] .img-military { background-image: url("/assets/hero-military-team-rtl-sm.webp"); }
+  .img-interpreters { background-image: var(--a-hero-interpreters-sm); }
+  html[dir="rtl"] .img-interpreters { background-image: var(--a-hero-interpreters-rtl-sm); }
+  .img-military { background-image: var(--a-hero-military-team-sm); }
+  html[dir="rtl"] .img-military { background-image: var(--a-hero-military-team-rtl-sm); }
 }
 .hero-slide.later { background-image: none !important; }
 .stamp { transform: rotate(var(--r, 0deg)); }

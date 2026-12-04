@@ -14,6 +14,9 @@ const config: NextConfig = {
   // each language got its own (/about.html, /about.html?lang=ar …) still arrive.
   async redirects() {
     return [
+      // The dashboard lives at /keystatic; /admin is the easy-to-remember address
+      { source: "/admin", destination: "/keystatic", permanent: false },
+      { source: "/admin/:path*", destination: "/keystatic/:path*", permanent: false },
       { source: "/", has: enQuery, destination: "/en/", permanent: false },
       { source: "/", destination: "/ar/", permanent: false },
       { source: "/index.html", has: enQuery, destination: "/en/", permanent: false },

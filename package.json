@@ -4,9 +4,13 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "dashboard:gen": "node scripts/gen-dashboard.mjs"
   },
   "dependencies": {
+    "@keystatic/core": "^0.6.10",
+    "@keystatic/next": "^5.0.5",
+    "@markdoc/markdoc": "^0.4.0",
     "next": "^16.4.6",
     "next-intl": "^4.16.2",
     "react": "^19.3.1",

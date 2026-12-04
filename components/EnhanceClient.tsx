@@ -5,7 +5,6 @@
 // movement on scroll, the documents filter, the quote form (sends by email through Web3Forms, or opens WhatsApp) and a post's share and like buttons.
 import { useEffect } from "react";
 
-const WA_NUMBER = "962776053228";
 // Web3Forms sends the quote form to info@jrc-translation.com (recipient set in the Web3Forms dashboard).
 // This key is public by design: it can only deliver form submissions to that inbox.
 const WEB3FORMS_KEY = "12d17db6-88d8-4d87-8a54-281aaebed50d";
@@ -16,7 +15,8 @@ export type QuoteWords = {
   sending: string; sent: string; failed: string;
 };
 
-export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
+// wa: the WhatsApp number as digits, from the contact details (lib/contact.ts)
+export default function EnhanceClient({ quote, wa }: { quote: QuoteWords; wa: string }) {
   useEffect(() => {
     const html = document.documentElement;
     const ac = new AbortController();
@@ -222,7 +222,7 @@ export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
       on(form, "submit", (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
-        window.open("https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
+        window.open("https://wa.me/" + wa + "?text=" + encodeURIComponent(buildMessage()), "_blank", "noopener");
       });
 
       const emailBtn = document.getElementById("send-email") as HTMLButtonElement | null;
@@ -321,7 +321,7 @@ export default function EnhanceClient({ quote }: { quote: QuoteWords }) {
       clearInterval(timer);
       observers.forEach((o) => o.disconnect());
     };
-  }, [quote]);
+  }, [quote, wa]);
 
   return null;
 }

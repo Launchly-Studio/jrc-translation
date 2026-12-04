@@ -1,0 +1,46 @@
+{
+  "heading": {
+    "en": "Quote request – Jordan River Center for Certified Translation",
+    "ar": "طلب عرض سعر – مركز نهر الأردن للترجمة المعتمدة"
+  },
+  "name": {
+    "en": "Name",
+    "ar": "الاسم"
+  },
+  "phone": {
+    "en": "Phone",
+    "ar": "الهاتف"
+  },
+  "email": {
+    "en": "Email",
+    "ar": "البريد الإلكتروني"
+  },
+  "service": {
+    "en": "Service",
+    "ar": "الخدمة"
+  },
+  "languages": {
+    "en": "Languages",
+    "ar": "اللغات"
+  },
+  "details": {
+    "en": "Details",
+    "ar": "التفاصيل"
+  },
+  "emailSubject": {
+    "en": "Translation quote request",
+    "ar": "طلب عرض سعر ترجمة"
+  },
+  "sending": {
+    "en": "Sending your request…",
+    "ar": "جارٍ إرسال طلبك…"
+  },
+  "sent": {
+    "en": "Thank you! Your request has been sent. We will contact you shortly.",
+    "ar": "شكرًا لك! تم إرسال طلبك بنجاح، وسنتواصل معك قريبًا."
+  },
+  "failed": {
+    "en": "Sorry, your request could not be sent. Please try again, or contact us on WhatsApp or at info@jrc-translation.com.",
+    "ar": "عذرًا، تعذّر إرسال طلبك. يرجى المحاولة مرة أخرى، أو التواصل معنا عبر واتساب أو على info@jrc-translation.com."
+  }
+}
