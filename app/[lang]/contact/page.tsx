@@ -197,7 +197,7 @@ export default async function Page({ params }: Props) {
                 </div>
                 <div className="field grid gap-[6px] mb-[14px]">
                   <label className="text-[15px] font-bold text-navy" htmlFor="f-email">
-                    <span>{t("email")}</span> <span className="text-muted font-medium text-[14px]">({t("optional")})</span>
+                    <span>{t("email")}</span>
                   </label>
                   <input className="[font-family:inherit] text-[16px] py-[12px] px-[14px] border-[1.5px] border-solid border-line rounded-[10px] bg-bg-soft text-ink [transition:border-color_.2s,background_.2s] w-full focus:[outline:none] focus:border-blue focus:bg-white rtl:[direction:ltr] rtl:text-right" id="f-email" name="email" type="email" autoComplete="email" placeholder={t("placeholderEmail")} />
                 </div>
@@ -218,14 +218,14 @@ export default async function Page({ params }: Props) {
                   </div>
                   <div className="field grid gap-[6px] mb-[14px]">
                     <label className="text-[15px] font-bold text-navy" htmlFor="f-langs">
-                      <span>{t("languages")}</span> <span className="text-muted font-medium text-[14px]">({t("optional")})</span>
+                      <span>{t("languages")}</span>
                     </label>
                     <input className="[font-family:inherit] text-[16px] py-[12px] px-[14px] border-[1.5px] border-solid border-line rounded-[10px] bg-bg-soft text-ink [transition:border-color_.2s,background_.2s] w-full focus:[outline:none] focus:border-blue focus:bg-white" id="f-langs" name="languages" placeholder={t("placeholderEGArabicEnglish")} />
                   </div>
                 </div>
                 <div className="field grid gap-[6px] mb-[14px]">
                   <label className="text-[15px] font-bold text-navy" htmlFor="f-msg">
-                    <span>{t("details")}</span> <span className="text-muted font-medium text-[14px]">({t("optional")})</span>
+                    <span>{t("details")}</span>
                   </label>
                   <textarea className="[font-family:inherit] text-[16px] py-[12px] px-[14px] border-[1.5px] border-solid border-line rounded-[10px] bg-bg-soft text-ink [transition:border-color_.2s,background_.2s] w-full min-h-[110px] resize-y focus:[outline:none] focus:border-blue focus:bg-white" id="f-msg" name="message" placeholder={t("placeholderDocumentTypeNumberOf")} />
                 </div>

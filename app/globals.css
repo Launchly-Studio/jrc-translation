@@ -198,3 +198,7 @@ html[dir="rtl"] .reveal.from-end { transform: translateX(-44px); }
 @keyframes heroFade { from { opacity: 0; } }
 @keyframes heroZoom { from { transform: scale(1.06); } to { transform: scale(1); } }
 @keyframes heroProgress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Quote form: the service dropdown draws its own arrow, so it sits a comfortable distance from the edge (left in Arabic, right in English) */
+.form select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23131646' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-size: 16px; background-position: right 18px center; padding-inline-end: 48px; cursor: pointer; }
+html[dir="rtl"] .form select { background-position: left 18px center; }

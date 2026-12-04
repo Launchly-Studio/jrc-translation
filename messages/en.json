@@ -408,7 +408,6 @@
     "metaTitle": "Contact Us | Certified Translation Office in Amman | JRC",
     "metaDescription": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017.",
     "placeholderEmail": "name@example.com",
-    "optional": "optional",
     "requiredNote": "Required fields"
   },
   "electronicServices": {
@@ -755,7 +754,6 @@
     "metaTitle": "Certified Translation & Interpretation Services in Amman, Jordan | JRC",
     "metaDescription": "Jordan River Center for Certified Translation (JRC) – certified legal, notarized and document translation, simultaneous & consecutive interpretation and military interpretation services in Amman, Jordan since 2017.",
     "placeholderEmail": "name@example.com",
-    "optional": "optional",
     "requiredNote": "Required fields"
   },
   "privacyPolicy": {
