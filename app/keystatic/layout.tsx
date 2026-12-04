@@ -8,7 +8,8 @@ export default function Layout() {
     <html lang="en">
       <body>
         {/* Each box and article paragraph follows its own text: Arabic is typed and shown right-to-left */}
-        <style>{`input, textarea, [contenteditable="true"] > * { unicode-bidi: plaintext; text-align: start; }`}</style>
+        <style>{`input, textarea, [contenteditable="true"] > * { unicode-bidi: plaintext; text-align: start; }
+          nav h3 { color: #ce1122 !important; } /* section titles in the side menu, in the brand red */`}</style>
         <KeystaticApp />
       </body>
     </html>
