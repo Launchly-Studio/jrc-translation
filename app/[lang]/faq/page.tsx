@@ -10,6 +10,8 @@ import { buildMetadata, type PageInfo } from "@/lib/seo";
 import type { Lang } from "@/lib/site";
 import { CONTACT } from "@/lib/contact";
 import { cssUrl } from "@/lib/images";
+import FAQ from "@/content/faq.json";
+import FaqAnswer from "@/components/FaqAnswer";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -350,6 +352,22 @@ const structuredData: Record<Lang, object[]> = {
   ]
 };
 
+// The questions are edited in the dashboard (content/faq.json); search engines get the same list.
+function withFaq(data: object[], lang: Lang) {
+  return data.map((d) =>
+    (d as { "@type"?: string })["@type"] === "FAQPage"
+      ? {
+          ...d,
+          mainEntity: FAQ.questions.map((q) => ({
+            "@type": "Question",
+            name: lang === "en" ? q.questionEn : q.questionAr,
+            acceptedAnswer: { "@type": "Answer", text: (lang === "en" ? q.answerEn : q.answerAr).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") },
+          })),
+        }
+      : d,
+  );
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = (await params).lang as Lang;
   const t = await getTranslations({ locale: lang, namespace: "faq" });
@@ -385,161 +403,17 @@ export default async function Page({ params }: Props) {
         <section className="section py-[96px] px-0 max-640:py-[70px] max-640:px-0">
           <div className="container w-[min(1200px,100%_-_32px)] mx-auto">
             <div className="faq-list max-w-[900px] mx-auto grid gap-[14px]">
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent" open>
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whatIsTheBestTranslation")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("theBestTranslationOfficeFor")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whatMakesJrcATrusted")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("jordanRiverCenterForCertified")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whichLanguagesDoYouTranslate")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("arabicEnglishArabicSpanishArabic")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("doYouTranslateMilitaryDocuments")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("yesWeTranslateMilitaryManuals")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whatAreTranslationPricesIn")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("translationPricesInJordanVary")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("howLongDoesATranslation")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("itDependsOnTheNumber")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whatIsACertifiedTranslation")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("aCertifiedTranslationIsAn")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("areYourTranslationsAcceptedBy")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("weProvideCertifiedLegalTranslation")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("doYouProvideTranslationAnd")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("yesWeProvideNotarizedTranslation")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("canYouHelpWithVisa")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("yesWeTranslateAndPrepare")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("canYouCompleteGovernmentTransactions")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("yesOurElectronicServicesInclude")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("howDoISendMy")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t.rich("sendAClearCopyOf", {
-                    span: (chunks) => <span dir="ltr">{chunks}</span>,
-                  })}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whatDistinguishesJordanRiverCenter")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("jrcStandsOutForIts")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whatServicesDoesJordanRiver")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("weProvideCertifiedAndLegal")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("doYouProvideTranslationOf")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("yesWeTranslateAWide")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("doYouProvideMilitarySecurity")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("yesWeProvideMilitaryConsecutive")}</p>
-                </div>
-              </details>
-              <details className="faq-item reveal bg-white border border-solid border-line rounded-card">
-                <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
-                  <span>{t("whereIsJordanRiverCenter")}</span>
-                  <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)]" aria-hidden="true" />
-                </summary>
-                <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
-                  <p className="m-0">{t("theCenterIsLocatedIn")}</p>
-                </div>
-              </details>
+              {FAQ.questions.map((q, i) => (
+                <details key={i} className="faq-item reveal bg-white border border-solid border-line rounded-card open:[box-shadow:var(--shadow-card)] open:border-transparent" open={i === 0}>
+                  <summary className="[list-style:none] cursor-pointer py-[20px] px-[24px] flex items-center justify-between gap-[16px] font-bold text-navy text-[18px] [&::-webkit-details-marker]:hidden max-640:py-[16px] max-640:px-[18px] max-640:text-[16.5px]">
+                    <span>{lang === "en" ? q.questionEn : q.questionAr}</span>
+                    <span className="faq-icon flex-[0_0_auto] w-[28px] h-[28px] rounded-[50%] bg-[color:rgba(37,45,244,.12)] relative before:[content:''] before:absolute before:inset-0 before:m-auto before:w-[12px] before:h-[2px] before:bg-blue before:[transition:transform_.25s] after:[content:''] after:absolute after:inset-0 after:m-auto after:w-[12px] after:h-[2px] after:bg-blue after:[transition:transform_.25s] after:[transform:rotate(90deg)] [.faq-item[open]_&]:after:[transform:rotate(0deg)]" aria-hidden="true" />
+                  </summary>
+                  <div className="faq-answer pt-0 px-[24px] pb-[22px] text-muted max-640:pt-0 max-640:px-[18px] max-640:pb-[18px]">
+                    <p className="m-0"><FaqAnswer text={lang === "en" ? q.answerEn : q.answerAr} /></p>
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
         </section>
@@ -565,7 +439,7 @@ export default async function Page({ params }: Props) {
         </section>
       </main>
       <Footer lang={lang} />
-      <JsonLd data={structuredData[lang]} />
+      <JsonLd data={withFaq(structuredData[lang], lang)} />
       <Enhance />
     </>
   );

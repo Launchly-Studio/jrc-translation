@@ -6,6 +6,7 @@ Next.js (App Router) site in English and Arabic: `/en/…` and `/ar/…`.
 - `components/` — header, footer, icons, and `EnhanceClient.tsx`, the only code that runs in the browser
 - `content/pages/*.json` — every text of the site, English and Arabic side by side (read on the server with next-intl through `lib/messages.ts`)
 - `content/blog/<slug>/` — blog posts: `index.json` plus the article in `bodyEn.mdoc` / `bodyAr.mdoc`, shown by `app/[lang]/blog/[slug]/page.tsx`
+- `content/faq.json` — the FAQ page questions and answers (a list in the dashboard; also builds the FAQPage data for search engines)
 - `content/settings/contact.json` — phone, WhatsApp, email, map and social links (`lib/contact.ts`)
 - `content/settings/images.json` — pictures replaced in the dashboard (`lib/image-slots.ts`, `lib/images.ts`)
 - `app/globals.css` — theme colours and fonts, the conditions the classes use, and the few rules that stay rules

@@ -26,6 +26,7 @@ export default config({
     navigation: {
       Blog: ["posts"],
       "Contact & pictures": ["contact", "images"],
+      FAQ: ["faq"],
       "Page texts": [...PAGE_SINGLETON_KEYS],
     },
   },
@@ -111,6 +112,30 @@ export default config({
       },
     }),
     images: IMAGE_SINGLETON,
+    faq: singleton({
+      label: "FAQ questions",
+      path: "content/faq",
+      format: { data: "json" },
+      schema: {
+        questions: fields.array(
+          fields.object(
+            {
+              questionEn: fields.text({ label: "Question (English)", validation: { length: { min: 1 } } }),
+              questionAr: fields.text({ label: "السؤال (Arabic)", validation: { length: { min: 1 } } }),
+              answerEn: fields.text({ label: "Answer (English)", multiline: true, validation: { length: { min: 1 } } }),
+              answerAr: fields.text({ label: "الجواب (Arabic)", multiline: true, validation: { length: { min: 1 } } }),
+            },
+            { layout: [6, 6, 6, 6] },
+          ),
+          {
+            label: "Questions on the FAQ page",
+            description:
+              "Add, edit, delete or drag to reorder. The first question shows open. To add a link inside an answer, write [the words](/en/contact/).",
+            itemLabel: (props) => props.fields.questionEn.value || "New question",
+          },
+        ),
+      },
+    }),
     ...PAGE_SINGLETONS,
   },
 });
