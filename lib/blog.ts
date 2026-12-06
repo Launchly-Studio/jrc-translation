@@ -5,13 +5,17 @@ import type { Lang } from "./site";
 
 const reader = createReader(process.cwd(), config);
 
+// Only published posts are on the website; drafts stay in the dashboard
+const isPublished = (status: string | null | undefined) => status !== "draft";
+
 export async function allPosts() {
-  const posts = await reader.collections.posts.all();
+  const posts = (await reader.collections.posts.all()).filter((p) => isPublished(p.entry.status));
   return posts.sort((a, b) => (b.entry.published ?? "").localeCompare(a.entry.published ?? ""));
 }
 
 export async function getPost(slug: string) {
-  return reader.collections.posts.read(slug, { resolveLinkedFiles: true });
+  const post = await reader.collections.posts.read(slug, { resolveLinkedFiles: true });
+  return post && isPublished(post.status) ? post : null;
 }
 
 export type Post = NonNullable<Awaited<ReturnType<typeof getPost>>>;

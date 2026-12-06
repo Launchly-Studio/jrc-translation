@@ -36,14 +36,23 @@ export default config({
       slugField: "title",
       format: { data: "json" },
       entryLayout: "form",
-      columns: ["title", "published"],
+      columns: ["title", "status", "published"],
       schema: {
         title: fields.slug({
           name: { label: "Title (English)", validation: { length: { min: 1 } } },
           slug: { label: "Web address", description: "Becomes jrc-translation.com/en/blog/<this>/ – only letters, numbers and dashes. Don't change it after publishing." },
         }),
         titleAr: fields.text({ label: "العنوان (Arabic title)", validation: { length: { min: 1 } } }),
-        published: fields.datetime({ label: "Published", description: "Newest posts are shown first", defaultValue: { kind: "now" }, validation: { isRequired: true } }),
+        status: fields.select({
+          label: "Status",
+          description: "Drafts are saved here but not shown on the website. A duplicated post always starts as a draft.",
+          options: [
+            { label: "Draft – not on the website", value: "draft" },
+            { label: "Published – on the website", value: "published" },
+          ],
+          defaultValue: "draft",
+        }),
+        published: fields.datetime({ label: "Date", description: "Shown on the post; newest posts are listed first", defaultValue: { kind: "now" }, validation: { isRequired: true } }),
         cover: fields.image({
           label: "Cover picture",
           description: "Wide picture (16:9), at least 1600 × 900 pixels",
