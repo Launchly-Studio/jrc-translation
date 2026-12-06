@@ -7,7 +7,7 @@ import { IMAGE_SINGLETON } from "./keystatic/images";
 
 // Keystatic Cloud lets the office sign in with an email address, without a GitHub account.
 // Set to "<team>/<project>" from the Keystatic Cloud project settings.
-export const KEYSTATIC_CLOUD_PROJECT = "launchly-studio/jrc-translation";
+export const KEYSTATIC_CLOUD_PROJECT = "jrc-translation/jrc-translation";
 
 const body = (label: string) =>
   fields.markdoc({
