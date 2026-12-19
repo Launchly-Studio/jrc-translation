@@ -13,7 +13,13 @@ const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"], 
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
-  icons: { icon: { url: "/assets/logo.svg", type: "image/svg+xml" } },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48" },
+      { url: "/assets/logo.svg", type: "image/svg+xml" },
+    ],
+    apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
+  },
 };
 
 // Only /en/… and /ar/… exist, and every page is built ahead of time

@@ -12,6 +12,20 @@ const enBrowser = [{ type: "header" as const, key: "accept-language", value: "[e
 
 const config: NextConfig = {
   trailingSlash: true,
+  // Basic security headers on every address (Vercel adds Strict-Transport-Security itself)
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   // The site root opens in English for English browsers and in Arabic for everyone else
   // (temporary redirects, as the answer depends on the visitor), and the addresses the site had before
   // each language got its own (/about.html, /about.html?lang=ar …) still arrive.
