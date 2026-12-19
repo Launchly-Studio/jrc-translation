@@ -12,7 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     LANGS.map((lang) => ({
       url: SITE + pathOf(lang, name),
       lastModified,
-      alternates: { languages: { en: SITE + pathOf("en", name), ar: SITE + pathOf("ar", name), "x-default": SITE + pathOf("en", name) } },
+      alternates: { languages: { en: SITE + pathOf("en", name), ar: SITE + pathOf("ar", name), "x-default": SITE + pathOf("ar", name) } },
     })),
   );
 }

@@ -7,10 +7,13 @@ const PAGES = "about|services|certified-translation-amman|interpretation-service
 const POSTS = "certified-translation-amman|military-interpreting-jordan|certified-translation-jordan";
 const arQuery = [{ type: "query" as const, key: "lang", value: "ar" }];
 const enQuery = [{ type: "query" as const, key: "lang", value: "en" }];
+// The browser's first language is English ("en", "en-US,en;q=0.9" …)
+const enBrowser = [{ type: "header" as const, key: "accept-language", value: "[eE][nN](?:[-,;].*)?" }];
 
 const config: NextConfig = {
   trailingSlash: true,
-  // The site root opens in Arabic, and the addresses the site had before
+  // The site root opens in English for English browsers and in Arabic for everyone else
+  // (temporary redirects, as the answer depends on the visitor), and the addresses the site had before
   // each language got its own (/about.html, /about.html?lang=ar …) still arrive.
   async redirects() {
     return [
@@ -18,6 +21,8 @@ const config: NextConfig = {
       { source: "/admin", destination: "/keystatic", permanent: false },
       { source: "/admin/:path*", destination: "/keystatic/:path*", permanent: false },
       { source: "/", has: enQuery, destination: "/en/", permanent: false },
+      { source: "/", has: arQuery, destination: "/ar/", permanent: false },
+      { source: "/", has: enBrowser, destination: "/en/", permanent: false },
       { source: "/", destination: "/ar/", permanent: false },
       { source: "/index.html", has: enQuery, destination: "/en/", permanent: false },
       { source: "/index.html", destination: "/ar/", permanent: false },
